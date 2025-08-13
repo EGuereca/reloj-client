@@ -1,0 +1,25 @@
+@if (show) {
+  <div class="fixed inset-0 z-50 overflow-y-auto p-4" (keydown)="onKeydownHandler($event)">
+    <div class="fixed inset-0 bg-neutral-900/40 backdrop-blur-sm" (click)="onBackdropClick()"></div>
+
+    <div 
+      class="relative mx-auto my-8 w-full overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-2xl ring-1 ring-black/5 sm:max-w-lg"
+      [ngClass]="maxWidthClass"
+      (click)="onModalClick($event)"
+    >
+      @if (title) {
+        <div class="px-6 py-4 border-b border-neutral-200">
+          <h3 class="text-lg font-medium text-neutral-900">{{ title }}</h3>
+        </div>
+      }
+
+      <div class="px-6 py-5">
+        <ng-content></ng-content>
+      </div>
+
+      <div class="px-6 py-4 bg-neutral-50 border-t border-neutral-200">
+        <ng-content select="[slot=actions]"></ng-content>
+      </div>
+    </div>
+  </div>
+}

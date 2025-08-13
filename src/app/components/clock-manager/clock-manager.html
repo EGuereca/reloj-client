@@ -1,0 +1,100 @@
+<div class="min-h-screen bg-neutral-50">
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <header class="mb-8">
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-neutral-900">Gestor de relojes</h1>
+      <p class="mt-2 text-sm text-neutral-500">Crea, personaliza y administra tus relojes de manera sencilla.</p>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <section class="lg:col-span-4">
+        <div class="sticky top-6 rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-medium text-neutral-900">Agregar nuevo reloj</h2>
+          <form (ngSubmit)="addClock()" class="mt-4 space-y-5">
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium uppercase tracking-wide text-neutral-500 mb-1">Hora</label>
+                <input
+                  type="number"
+                  [(ngModel)]="viewModel.clock.hours"
+                  name="hours"
+                  class="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 placeholder-neutral-400 shadow-sm focus:border-neutral-500 focus:outline-none focus:ring-2 focus:ring-neutral-900/10"
+                  [ngClass]="{ 'border-red-500 focus:ring-red-200': errors.hours }"
+                >
+                @if (errors.hours) {
+                  <span class="mt-1 block text-xs text-red-600">{{ errors.hours }}</span>
+                }
+              </div>
+              <div>
+                <label class="block text-xs font-medium uppercase tracking-wide text-neutral-500 mb-1">Minutos</label>
+                <input
+                  type="number"
+                  [(ngModel)]="viewModel.clock.minutes"
+                  name="minutes"
+                  class="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 placeholder-neutral-400 shadow-sm focus:border-neutral-500 focus:outline-none focus:ring-2 focus:ring-neutral-900/10"
+                  [ngClass]="{ 'border-red-500 focus:ring-red-200': errors.minutes }"
+                >
+                @if (errors.minutes) {
+                  <span class="mt-1 block text-xs text-red-600">{{ errors.minutes }}</span>
+                }
+              </div>
+              <div>
+                <label class="block text-xs font-medium uppercase tracking-wide text-neutral-500 mb-1">Segundos</label>
+                <input
+                  type="number"
+                  [(ngModel)]="viewModel.clock.seconds"
+                  name="seconds"
+                  class="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 placeholder-neutral-400 shadow-sm focus:border-neutral-500 focus:outline-none focus:ring-2 focus:ring-neutral-900/10"
+                  [ngClass]="{ 'border-red-500 focus:ring-red-200': errors.seconds }"
+                >
+                @if (errors.seconds) {
+                  <span class="mt-1 block text-xs text-red-600">{{ errors.seconds }}</span>
+                }
+              </div>
+              <div>
+                <label class="block text-xs font-medium uppercase tracking-wide text-neutral-500 mb-1">AM/PM</label>
+                <select
+                  [(ngModel)]="viewModel.clock.isPM"
+                  name="isPM"
+                  class="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 shadow-sm focus:border-neutral-500 focus:outline-none focus:ring-2 focus:ring-neutral-900/10"
+                >
+                  <option [ngValue]="false">AM</option>
+                  <option [ngValue]="true">PM</option>
+                </select>
+              </div>
+            </div>
+            <button
+              type="submit"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/20"
+            >
+              Agregar reloj
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section class="lg:col-span-8">
+        @if (!clocks.length) {
+          <div class="rounded-xl border border-dashed border-neutral-300 bg-white p-10 text-center text-neutral-500">
+            Aún no hay relojes. Agrega tu primer reloj desde el formulario.
+          </div>
+        }
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+          @for (clock of clocks; track clock.id) {
+            <div class="group rounded-xl border border-neutral-200 bg-white p-4 shadow-sm transition hover:shadow-md">
+              <div class="flex items-center justify-center">
+                <app-clock
+                  [initialTime]="{ hours: clock.hours, minutes: clock.minutes, seconds: clock.seconds, isPM: clock.isPM }"
+                  [clockId]="clock.id"
+                  (delete)="removeClock($event)"
+                ></app-clock>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    </div>
+
+    <app-success-message [show]="!!successMessage" [message]="successMessage"></app-success-message>
+  </div>
+</div>
